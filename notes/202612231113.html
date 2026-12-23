@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>./einar.sh : Overestimate of sigma by treating unequal means as equal</title>
+
+  <meta name="description" content="Various writing, etc.">
+  <meta name="author" content="Einar Holsbø">
+
+  <script data-goatcounter="https://elleve.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+
+  <link rel="stylesheet" href="/meta/main.css" />
+  <link rel="stylesheet" href="/meta/syntax.css" />
+</head>
+<body>
+
+
+<div class="menu">
+  <a href="/">about</a>
+  —
+  <a href="/research/">research</a>
+  —
+  <a href="/talks/">talks</a>
+  —
+  <a href="/notes/">notes</a>
+  —
+  <a href="/links/">links</a>
+  —
+  <a href="/screenshot_garden/">screenshot garden</a>
+  —
+  <a href="/meta/"><em>meta</em></a>
+</div>
+
+
+
+<h1
+id="overestimate-of-sigma-by-treating-unequal-means-as-equal">Overestimate
+of sigma by treating unequal means as equal</h1>
+<p>Problem: You observe a single
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Y</mi><annotation encoding="application/x-tex">Y</annotation></semantics></math>
+from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Y</mi><mo>∼</mo><mi>N</mi><mo stretchy="false" form="prefix">(</mo><mi>μ</mi><mo>,</mo><msup><mi>σ</mi><mn>2</mn></msup><mi>I</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">Y \sim N(\mu, \sigma^2 I)</annotation></semantics></math>
+and you want to estimate
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>σ</mi><mn>2</mn></msup><annotation encoding="application/x-tex">\sigma^2</annotation></semantics></math>.</p>
+<p>In general there is no way without extra information since in general
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>μ</mi><mo>≠</mo><mi>a</mi><mo>⋅</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo>,</mo><mi>…</mi><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mu \neq a\cdot (1,1, \ldots,1)</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>
+scalar. IE we can’t just pool the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mi>i</mi></msub><annotation encoding="application/x-tex">x_i</annotation></semantics></math>
+and take their sample variance.</p>
+<p>But what if we did? Suppose
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mover><mi>σ</mi><mo accent="true">̂</mo></mover><mn>2</mn></msup><mo>=</mo><msup><mi>S</mi><mn>2</mn></msup><mo>=</mo><mfrac><mrow><mo stretchy="false" form="postfix">∥</mo><mi>Y</mi><mo>−</mo><mover><mi>Y</mi><mo accent="true">‾</mo></mover><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup></mrow><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></mfrac></mrow><annotation encoding="application/x-tex">\hat \sigma^2 = S^2 = \frac{\|Y- \bar Y \|^2}{n-1}</annotation></semantics></math>.
+What is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><msup><mover><mi>σ</mi><mo accent="true">̂</mo></mover><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">E \hat \sigma^2</annotation></semantics></math>?</p>
+<p>We can make it a bit more general. Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>∼</mo><mi>N</mi><mo stretchy="false" form="prefix">(</mo><mi>μ</mi><mo>,</mo><mi mathvariant="normal">Σ</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">X \sim N(\mu, \Sigma)</annotation></semantics></math>.
+The sample variance is
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><msup><mi>S</mi><mn>2</mn></msup><mo>=</mo><mo stretchy="false" form="postfix">∥</mo><mi>X</mi><mo>−</mo><mover><mi>X</mi><mo accent="true">‾</mo></mover><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup><mo>=</mo><mo stretchy="false" form="postfix">∥</mo><mi>C</mi><mi>X</mi><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup><mo>=</mo><msup><mi>X</mi><mi>t</mi></msup><mi>C</mi><mi>X</mi><mo>,</mo></mrow><annotation encoding="application/x-tex">
+(n-1)S^2 = \| X - \bar X \|^2 = \| CX \|^2 = X^t C X,
+</annotation></semantics></math></p>
+<p>where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mi>v</mi><mo>=</mo><mi>v</mi><mo>−</mo><mover><mi>v</mi><mo accent="true">‾</mo></mover></mrow><annotation encoding="application/x-tex">Cv = v - \bar v</annotation></semantics></math>
+is the symmetric, idempotent operator that the vector
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>
+around its mean. So
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><msup><mi>S</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">(n-1)S^2</annotation></semantics></math>
+is a quadratic form and there is a theorem about the expectation of a
+quadratic form <a
+href="https://en.wikipedia.org/wiki/Quadratic_form_(statistics)#Expectation">on
+Wikipedia</a> that lets us say that</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>E</mi><msup><mi>S</mi><mn>2</mn></msup><mo>=</mo><mtext mathvariant="normal">tr</mtext><mo stretchy="false" form="prefix">(</mo><mi>C</mi><mi mathvariant="normal">Σ</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><msup><mi>μ</mi><mi>t</mi></msup><mi>C</mi><mi>μ</mi></mrow><annotation encoding="application/x-tex">
+(n-1) E S^2 = \text{tr}(C \Sigma) + \mu^t C \mu 
+</annotation></semantics></math></p>
+<p>and in our case
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Σ</mi><mo>=</mo><msup><mi>σ</mi><mn>2</mn></msup><mi>I</mi></mrow><annotation encoding="application/x-tex">\Sigma = \sigma^2 I</annotation></semantics></math>
+so the first term is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">tr</mtext><mo stretchy="false" form="prefix">(</mo><mi>C</mi><mi mathvariant="normal">Σ</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msup><mi>σ</mi><mn>2</mn></msup><mtext mathvariant="normal">tr</mtext><mo stretchy="false" form="prefix">(</mo><mi>C</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><msup><mi>σ</mi><mn>2</mn></msup><mo>,</mo></mrow><annotation encoding="application/x-tex">\text{tr}(C \Sigma) = \sigma^2 \text{tr}(C) = (n-1)\sigma^2,</annotation></semantics></math>
+and the second term is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>μ</mi><mi>t</mi></msup><mi>C</mi><mi>μ</mi><mo>=</mo><msup><mi>μ</mi><mi>t</mi></msup><msup><mi>C</mi><mi>t</mi></msup><mi>C</mi><mi>μ</mi><mo>=</mo><mo stretchy="false" form="postfix">∥</mo><mi>C</mi><mi>μ</mi><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup><mo>=</mo><mo stretchy="false" form="postfix">∥</mo><mi>μ</mi><mo>−</mo><mover><mi>μ</mi><mo accent="true">‾</mo></mover><msup><mo stretchy="false" form="postfix">∥</mo><mn>2</mn></msup><mo>=</mo><msup><mi>D</mi><mn>2</mn></msup><mo>,</mo></mrow><annotation encoding="application/x-tex">\mu^t C \mu = \mu^t C^t C \mu = \| C \mu \|^2 = \| \mu - \bar \mu \|^2 = D^2,</annotation></semantics></math>
+the deviation of the means.</p>
+<p>So to summarize:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><msup><mi>S</mi><mn>2</mn></msup><mo>=</mo><msup><mi>σ</mi><mn>2</mn></msup><mo>+</mo><msup><mi>D</mi><mn>2</mn></msup><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">E S^2 = \sigma^2 + D^2/(n-1)</annotation></semantics></math>,
+so we overestimate
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>σ</mi><mn>2</mn></msup><annotation encoding="application/x-tex">\sigma^2</annotation></semantics></math>
+by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>D</mi><mn>2</mn></msup><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">D^2/(n-1)</annotation></semantics></math>.</p>
+
+
+
+
+<small>this file last touched 2026.12.23</small></body>
+</html>
